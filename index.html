@@ -49,6 +49,8 @@
 </section>
 
 <section id="game"><h1>나만의 게임 만들기</h1><p>예빈님, 이번에는 만드는 사람이 되어 볼까요? <a href="game/" target="_blank" rel="noopener">두더지 정원 한 판 해보기 ↗</a>를 눌러 20초 동안 놀아 보세요. 너무 빠르거나 바꾸고 싶은 부분 하나를 기억해 두세요.</p>
+<h2>어떤 파일을 만들게 될까요?</h2><p>방금 본 게임에서 제목과 버튼의 자리를 잡아 주는 게 <b>HTML</b>이에요. 두더지를 눌렀을 때 점수를 올리는 동작은 <b>JavaScript(자바스크립트)</b>가 맡아요. 예빈님은 원하는 규칙을 말해 주세요. AI가 두 가지를 파일 하나에 담아 줄 거예요.</p>
+<details><summary>Node.js나 Python도 설치해야 하나요?</summary><p>이 게임은 크롬이나 엣지가 파일을 열고 바로 실행해 줘서 따로 설치할 게 없어요. <b>Node.js(노드 제이에스)</b>는 브라우저 밖에서도 자바스크립트를 실행하게 해 주는 도구예요. <b>Python(파이썬)</b>은 여러 영수증의 금액을 더하는 일처럼 컴퓨터에 시킬 일을 적는 프로그래밍 언어예요. 오늘은 이름을 알아보는 정도면 충분해요.</p></details>
 <h2>게임 전용 폴더를 준비해요</h2><p>탐색기에서 <b>바탕 화면 → 새로 만들기 → 폴더</b>를 선택하고 이름을 <b>my-first-game</b>으로 적어요. AI 앱에서 <b>새 채팅 → 작업 폴더 선택</b>을 눌러 이 빈 폴더를 연결하세요.</p>
 <blockquote>이 폴더에 20초짜리 두더지 잡기 게임을 만들어줘. 9개 구멍 중 한 곳에 나타난 두더지를 누르면 1점이야. 남은 시간, 점수, 다시 시작 버튼을 보여줘. 휴대폰에서도 누를 수 있게 해줘. 그림과 동작을 모두 담은 index.html 파일 하나로 저장해줘. 완성되면 내가 파일을 여는 방법도 알려줘.</blockquote>
 <p><b>index.html</b>은 브라우저가 여는 첫 화면 파일이에요. 탐색기에서 그 파일을 두 번 누른 뒤 게임 시작을 눌러요. 두더지를 누르면 1점이 오르는지, 시간이 끝나면 다시 시작할 수 있는지 확인해 보세요.</p>
@@ -58,10 +60,12 @@
 </section>
 
 <section id="publish"><h1>게임을 링크로 공유하기</h1><p>지금 게임 창의 주소가 <b>file:///</b>로 시작하나요? 그 주소는 예빈님 컴퓨터 안의 위치예요. 이번에는 친구가 자기 휴대폰에서 열 수 있는 웹 주소를 만들어 봐요. 파일을 인터넷에 올려 이렇게 쓸 수 있게 하는 일을 <b>배포</b>라고 해요.</p>
+<h2>GitHub에 로그인하면 무엇이 연결될까요?</h2><p><b>GitHub(깃허브)</b>는 파일과 수정 기록을 온라인에 보관하는 곳이에요. <b>GitHub Pages(페이지스)</b>는 그중 웹페이지 파일을 사람들이 주소로 열어 볼 수 있게 해 줘요. 오늘은 예빈님이 GitHub에 로그인해서 게임 파일 하나만 직접 올려요. AI 앱과 GitHub를 따로 연결할 필요는 없어요.</p>
+<details><summary>나중에 “GitHub 연동”이라는 말이 나오면?</summary><p>로그인은 “이 계정이 내 계정이에요”라고 확인하는 단계예요. 연동은 별도 동의 화면에서 “이 앱이 내 저장소에서 이런 일을 해도 돼요”라고 권한을 주는 단계예요. 나중에 AI에게 게임 파일 업로드도 맡길 때는 연결 화면에 적힌 계정, 저장소 이름, 읽기·쓰기 권한을 보고 고르면 돼요.</p></details>
 <h2>게임 파일을 GitHub에 올려요</h2>
 <ol><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHub 계정 만들기</a>를 눌러 가입하고 이메일 인증을 마쳐요. 계정이 있으면 로그인하세요.</li>
 <li><a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 만들기</a>를 열어요. 저장소는 인터넷에서 내 파일을 보관할 공간이에요. <b>Owner</b>가 본인 계정인지 확인하고 <b>Repository name</b>에 <b>my-first-game</b>을 입력해요. <b>Public</b>을 선택하고 <b>Add README</b>를 켠 뒤 <b>Create repository</b>를 눌러요.</li>
-<li>새 저장소의 <b>Code → Add file → Upload files</b>를 눌러요. 탐색기의 <b>my-first-game</b> 폴더를 열고 그 안의 <b>index.html 하나만</b> 업로드 칸으로 끌어 놓으세요. <b>Commit changes</b>를 눌러 저장해요. Code 화면에서 README.md 옆에 index.html이 보이면 맞아요.</li></ol>
+<li>새 저장소의 <b>Code → Add file → Upload files</b>를 눌러요. 탐색기의 <b>my-first-game</b> 폴더를 열고 그 안의 <b>index.html 하나만</b> 업로드 칸으로 끌어 놓으세요. <b>Commit changes</b>를 눌러 저장해요. 여기서 <b>커밋(commit)</b>은 이번 변경을 기록으로 남긴다는 뜻이에요. Code 화면에서 README.md 옆에 index.html이 보이면 맞아요.</li></ol>
 <h2>공개 주소를 켜고 직접 접속해요</h2>
 <ol><li>방금 만든 저장소 위쪽의 <b>Settings</b>를 누르고 왼쪽 메뉴에서 <b>Pages</b>를 찾아요.</li><li><b>Build and deployment</b> 아래 <b>Source</b>를 <b>Deploy from a branch</b>로 선택해요. <b>Branch</b>에서 <b>main</b>, 옆 칸에서 <b>/ (root)</b>를 고르고 <b>Save</b>를 눌러요.</li><li>몇 분 뒤 같은 Pages 화면을 새로고침하고 <b>Visit site</b>를 눌러요. 열린 게임 페이지의 주소를 복사해서 휴대폰으로 열어 보세요. 거기서도 점수가 올라가면 예빈님 게임이 공개된 거예요.</li></ol>
 <details><summary>게임 대신 404가 보이거나 첫 화면이 비어 있어요</summary><p>저장소의 <b>Actions</b> 탭에서 Pages 배포가 초록색 체크로 끝났는지 보세요. 끝났는데도 안 열리면 <b>Code</b> 탭 첫 화면에 소문자 <b>index.html</b>이 있는지 확인해요. 폴더째 올렸다면 그 안의 index.html을 첫 화면에 다시 업로드하세요.</p></details>
