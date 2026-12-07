@@ -4,17 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Codex로 이 사이트 만들기 · 활용 예시</title>
-  <link rel="stylesheet" href="codex-example.css">
+  <link rel="stylesheet" href="codex-example.css?v=2">
+  <script src="example-history.js" defer></script>
 </head>
 <body id="top">
   <div class="bar"><b>Codex</b><a href="./">← 실습 목차</a></div>
   <main>
     <header>
       <small>활용 예시</small><h1>Codex로 이 사이트 만들기</h1>
-      <p>예빈님, 이 사이트의 움짤은 어떻게 바뀌었을까요? 위쪽 말풍선이 만든 사람의 요청이고, 그 아래가 Codex의 답변이에요.</p>
-      <a href="#transcript">전체 대화 읽기 ↓</a>
+      <p>예빈님, 이 실습도 처음에는 글 한 장이었어요. 요청을 하나씩 더하면서 화면이 어떻게 바뀌었는지 볼까요?</p>
+      <nav class="jump" aria-label="활용 예시 목차"><a href="#history">화면 변천사</a><a href="#captures">실제 Codex 화면</a><a href="#transcript">전체 대화 읽기</a></nav>
     </header>
-    <div class="shots">
+    <section class="history" id="history" aria-labelledby="history-title">
+      <h2 id="history-title">화면으로 보는 변천사</h2>
+      <p>다섯 버전의 ‘첫 프롬프트 보내기’를 같은 PC 화면 크기로 열어 봤어요. 보고 싶은 변화를 누르면 바뀐 부분이 나란히 보여요.</p>
+      <div class="history-controls" role="group" aria-label="비교할 화면 선택" hidden>
+        <button type="button" aria-pressed="true">처음과 마지막</button>
+        <button type="button" aria-pressed="false">PC용 가이드</button>
+        <button type="button" aria-pressed="false">장면 넘기기</button>
+        <button type="button" aria-pressed="false">완료 체크</button>
+        <button type="button" aria-pressed="false">클릭 위치 확대</button>
+      </div>
+      <div class="history-pair" aria-live="polite" aria-atomic="true">
+        <figure>
+          <figcaption><small>이전 · 1판</small><strong>글을 읽고 따라 하기</strong></figcaption>
+          <a class="history-shot" href="assets/history/first.webp"><img src="assets/history/first-detail.webp" width="640" height="320" alt="실습 안내와 폴더를 여는 방법이 문장과 번호 목록으로 이어진 초판"><span>전체 화면 보기 ↗</span></a>
+        </figure>
+        <figure>
+          <figcaption><small>이후 · 5판</small><strong>누를 버튼을 크게 보기</strong></figcaption>
+          <a class="history-shot" href="assets/history/zoom.webp"><img src="assets/history/zoom-detail.webp" width="588" height="294" alt="파란 전송 화살표가 확대되고 노란 테두리와 클릭 자막이 붙은 장면"><span>전체 화면 보기 ↗</span></a>
+        </figure>
+      </div>
+      <a class="history-request" href="#m73">이렇게 바꿔 달라고 한 대화 보기 ↓</a>
+    </section>
+    <div class="shots" id="captures">
+      <h2>실제 Codex 화면</h2>
       <figure>
         <a href="assets/codex-example/result.webp" aria-label="움짤 수정 요청과 답변 캡처 열기"><img src="assets/codex-example/result.webp" width="664" height="417" alt="누를 부분을 크게 보여주고 움짤을 자동 재생해 달라는 요청과, 33개 장면을 바꿔 배포했다는 Codex의 실제 답변"></a>
         <figcaption>실제 Codex 화면 · 움짤 자동 재생을 요청한 대화</figcaption>
