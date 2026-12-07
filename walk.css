@@ -1,0 +1,227 @@
+.walk-heading {
+  padding: 0 0 18px;
+}
+.walk-heading h1 {
+  color: #282334;
+  font-size: clamp(28px, 3vw, 44px);
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+.walk-heading .lead p {
+  color: #5b5564;
+  max-width: unset;
+  font-size: 16px;
+}
+.crumb {
+  height: 46px;
+}
+.walk {
+  background: white;
+  border: 1px solid #d9d3e3;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px #322d430c;
+  outline: none;
+}
+.walk-bar,
+.walk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+}
+.walk-bar {
+  background: #30293e;
+  color: #fff;
+}
+.visual-tag {
+  font-size: 13px;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+}
+.visual-tag::before {
+  content: "";
+  display: inline-block;
+  background: #d3b9ff;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 8px 1px 0;
+}
+.walk-bar button {
+  border: 0;
+  color: #f1ecfa;
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.walk-pic {
+  position: relative;
+  background: #e6e1ef;
+  line-height: 0;
+  text-align: center;
+}
+.walk-pic img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 36vh, 440px);
+  object-fit: contain;
+  background: #e6e1ef;
+}
+.keys {
+  position: absolute;
+  bottom: 8px;
+  right: 13px;
+  line-height: 1.6;
+}
+.keys kbd {
+  color: white;
+  background: #231d2f;
+  border-color: #796b8c;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font:
+    bold 14px/1.5 Consolas,
+    monospace;
+}
+.walk-body {
+  padding: 18px clamp(18px, 3vw, 38px) 14px;
+}
+.stepcount {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6642a0;
+}
+.walk-body h2 {
+  font-size: clamp(22px, 2vw, 29px);
+  margin: 4px 0 7px;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+.direction {
+  color: #4c4756;
+  max-width: 78ch;
+  line-height: 1.62;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.actions a {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #eee8fa;
+  color: #57378a;
+  font-weight: 680;
+  text-decoration: none;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.prompt-slot .prompt {
+  margin-bottom: 0;
+}
+.walk-controls {
+  border-top: 1px solid #e9e4ed;
+  background: #fff;
+  padding: 13px 20px;
+}
+.walk-controls .prev,
+.walk-controls .advance {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font:
+    650 14px Practice,
+    sans-serif;
+  min-height: 39px;
+}
+.prev {
+  background: #f2eef5;
+  color: #4b4356;
+}
+.prev:disabled {
+  opacity: 0.4;
+}
+.advance {
+  color: white;
+  background: #493663;
+}
+.dots {
+  display: flex;
+  gap: 3px;
+}
+.dots button {
+  padding: 0;
+  width: 17px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  position: relative;
+}
+.dots button::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 1px;
+  right: 1px;
+  height: 4px;
+  border-radius: 4px;
+  background: #dcd5e5;
+}
+.dots button[aria-current]::after {
+  background: #67499a;
+  height: 6px;
+  top: 10px;
+}
+.transcript {
+  margin: 18px 0 24px;
+}
+.transcript > summary {
+  padding: 7px 0;
+}
+.walk:fullscreen,
+.walk.expanded {
+  background: white;
+  overflow-y: auto;
+  border-radius: 0;
+}
+.walk:fullscreen .walk-pic img,
+.walk.expanded .walk-pic img {
+  height: 51vh;
+}
+.walk.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+@media (max-width: 750px) {
+  .walk-body {
+    padding: 14px;
+  }
+  .walk-controls,
+  .walk-bar {
+    padding: 8px 10px;
+  }
+  .walk-bar button {
+    font-size: 12px;
+  }
+  .dots button {
+    width: 10px;
+  }
+  .walk-pic img {
+    height: auto;
+    min-height: 135px;
+  }
+  .walk-heading .lead p {
+    font-size: 14px;
+  }
+  .walk-controls .advance,
+  .walk-controls .prev {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}

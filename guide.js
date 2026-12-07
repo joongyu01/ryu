@@ -46,7 +46,9 @@ for (const quote of document.querySelectorAll("blockquote")) {
 function displayLesson() {
   const index = Math.max(
     0,
-    lessons.findIndex((lesson) => "#" + lesson.id === location.hash),
+    lessons.findIndex(
+      (lesson) => "#" + lesson.id === location.hash.split("/")[0],
+    ),
   );
   const current = lessons[index];
   lessons.forEach((lesson, i) => {
