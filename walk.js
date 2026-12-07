@@ -11,7 +11,7 @@ stage.innerHTML = `
   </div><div class="prompt-slot"></div>
   <div class="walk-controls"><button type="button" class="prev">← 이전</button><div class="dots" aria-label="장면 선택"></div><button type="button" class="advance"></button></div>`;
 const find = (sel) => stage.querySelector(sel);
-let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let paused = false;
 let activeId, activeIndex;
 const projectDate = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Seoul",
@@ -78,7 +78,7 @@ function renderChecklist(step) {
 function refreshMotion() {
   const step = walks[activeId][activeIndex];
   const img = find(".walk-pic img");
-  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + "?v=5";
+  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + "?v=6";
   img.alt = step.title + " — " + step.tip;
   find(".motion").textContent = paused ? "▶ 움직임 보기" : "Ⅱ 일시 정지";
 }
@@ -104,6 +104,7 @@ document.addEventListener(
 function renderWalk() {
   const [part, n] = location.hash.slice(1).split("/");
   if (part === "guide" && activeId) return;
+  const previousScene = walks[activeId]?.[activeIndex]?.file;
   activeId = Object.hasOwn(walks, part) ? part : "start";
   const items = walks[activeId];
   activeIndex = Math.max(
@@ -112,6 +113,7 @@ function renderWalk() {
   );
   const item = items[activeIndex],
     section = document.getElementById(activeId);
+  if (previousScene !== item.file) paused = false;
   if (stage.parentElement !== section)
     section.querySelector("header").after(stage);
   find(".visual-tag").textContent = item.actual
@@ -119,7 +121,9 @@ function renderWalk() {
       ? "실제 응답 화면"
       : item.file === "start-4"
         ? "Windows 파일 탐색기 · 실제 화면"
-        : "Antigravity 2.38.0 · 실제 PC 화면"
+        : ["start-5", "start-8"].includes(item.file)
+          ? "Antigravity 2.38.0 · 실제 화면과 동작 재현"
+          : "Antigravity 2.38.0 · 실제 PC 화면"
     : "동작 재현";
   find(".stepcount").textContent =
     "장면 " + (activeIndex + 1) + " / " + items.length;
