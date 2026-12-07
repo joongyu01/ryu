@@ -4,8 +4,11 @@ stage.className = "walk";
 stage.tabIndex = -1;
 stage.innerHTML = `
   <div class="walk-bar"><span class="visual-tag"></span><div><button type="button" class="motion"></button><button type="button" class="enlarge" aria-label="실습 크게 보기">크게 보기 ⛶</button></div></div>
-  <div class="walk-pic"><img alt=""><div class="keys" aria-hidden="true"></div></div>
-  <div class="walk-body"><div class="stepcount"></div><h2></h2><p class="direction"></p><div class="actions"></div><div class="prompt-slot"></div></div>
+  <div class="walk-title"><div class="stepcount"></div><h2></h2></div>
+  <div class="task-layout">
+    <figure class="screen-shot"><div class="walk-pic"><img alt=""></div><figcaption class="address-detail" hidden><span>선택한 주소 · 예시</span><code></code></figcaption></figure>
+    <div class="task-side"><fieldset class="task-list"><legend>따라 하면서 체크하세요 <span class="task-count"></span></legend><div class="task-items"></div></fieldset><div class="actions"></div><details class="step-help"><summary>자세한 설명</summary><p class="direction"></p></details></div>
+  </div><div class="prompt-slot"></div>
   <div class="walk-controls"><button type="button" class="prev">← 이전</button><div class="dots" aria-label="장면 선택"></div><button type="button" class="advance"></button></div>`;
 const find = (sel) => stage.querySelector(sel);
 let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,10 +32,53 @@ function route(id, index) {
   const hash = "#" + id + (index ? "/" + (index + 1) : "");
   if (location.hash !== hash) location.hash = hash;
 }
+const checkKey = "ryu-action-checks-v1";
+let checkedActions = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(checkKey) || "[]");
+  if (Array.isArray(saved)) checkedActions = new Set(saved);
+} catch {
+  /* Checkboxes work for this visit if browser storage is unavailable. */
+}
+
+function renderChecklist(step) {
+  const items = find(".task-items");
+  items.replaceChildren();
+  const ids = step.checks.map((_, index) => step.file + ":" + index);
+  const updateCount = () => {
+    find(".task-count").textContent =
+      ids.filter((id) => checkedActions.has(id)).length + " / " + ids.length;
+  };
+  step.checks.forEach((instruction, index) => {
+    const [action, shortcut] = instruction.split("|");
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = checkedActions.has(ids[index]);
+    input.onchange = () => {
+      if (input.checked) checkedActions.add(ids[index]);
+      else checkedActions.delete(ids[index]);
+      try {
+        localStorage.setItem(checkKey, JSON.stringify([...checkedActions]));
+      } catch {}
+      updateCount();
+    };
+    const content = document.createElement("span");
+    content.append(action);
+    if (shortcut) {
+      const kbd = document.createElement("kbd");
+      kbd.textContent = shortcut;
+      content.append(kbd);
+    }
+    label.append(input, content);
+    items.append(label);
+  });
+  updateCount();
+}
 function refreshMotion() {
   const step = walks[activeId][activeIndex];
   const img = find(".walk-pic img");
-  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + (step.file === "start-1" ? "?v=2" : "");
+  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + "?v=5";
   img.alt = step.title + " — " + step.tip;
   find(".motion").textContent = paused ? "▶ 움직임 보기" : "Ⅱ 일시 정지";
 }
@@ -79,13 +125,13 @@ function renderWalk() {
     "장면 " + (activeIndex + 1) + " / " + items.length;
   find("h2").textContent = item.title;
   find(".direction").textContent = item.tip;
-  const keys = find(".keys");
-  keys.replaceChildren();
-  if (item.keys) {
-    const kb = document.createElement("kbd");
-    kb.textContent = item.keys;
-    keys.append(kb);
-  }
+  renderChecklist(item);
+  find(".step-help").open = false;
+  const detail = find(".address-detail");
+  detail.hidden = item.file !== "start-4";
+  if (!detail.hidden)
+    detail.querySelector("code").textContent =
+      String.raw`C:\Users\Public\Documents\AI-실습-1207\practice`;
   const actions = find(".actions");
   actions.replaceChildren();
   if (item.link) {
@@ -129,7 +175,7 @@ function renderWalk() {
     };
     slot.append(copy);
   }
-  const ids = Object.keys(walks);
+  const ids = lessons.map((lesson) => lesson.id);
   const pos = ids.indexOf(activeId);
   find(".prev").disabled = activeIndex === 0 && pos === 0;
   find(".prev").onclick = () =>

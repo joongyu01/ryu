@@ -1,6 +1,6 @@
 # 예빈과장님의 AI 스파르타식 훈련
 
-[예빈님 실습 가이드 열기](https://joongyu01.github.io/ryu/) · [연습 파일 다운로드](https://joongyu01.github.io/ryu/practice.zip) · [두더지 정원 플레이](https://joongyu01.github.io/ryu/game/)
+[예빈님 실습 가이드 열기](https://joongyu01.github.io/ryu/) · [연습 파일 다운로드](https://joongyu01.github.io/ryu/practice.zip)
 
 Windows용 Google Antigravity에서 폴더를 연결하고 첫 요청을 보냅니다. 영수증 경비표와 게임을 만든 뒤, GitHub 로그인은 학습자가 하고 저장소 생성·게임 업로드·Pages 배포 확인은 Antigravity에 맡깁니다. 영수증과 메모는 실습용으로 만든 가상 자료입니다.
 
