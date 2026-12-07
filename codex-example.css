@@ -24,6 +24,24 @@ summary { cursor: pointer; font-weight: 650; }
 .shots { padding: 12px 0 19px; border-bottom: 1px solid #343a3a; }
 .history { margin: 28px 0; padding: 22px 0 26px; border-block: 1px solid #343a3a; }
 .history > p { margin: 0 0 18px; color: #bec9c9; }
+.draft-review { position: relative; display: block; border-radius: 12px; overflow: hidden; }
+.draft-review img { display: block; width: 100%; height: auto; }
+.review-mark { position: absolute; border: 3px solid #a52819; border-radius: 6px; pointer-events: none; }
+.review-mark b { position: absolute; bottom: 100%; left: -3px; border-radius: 4px 4px 0 0; padding: 2px 7px; color: #fff; background: #902215; font-size: clamp(10px, 1.4vw, 14px); white-space: nowrap; }
+.review-mark.photo { left: 63.8%; top: 16.4%; width: 23%; height: 33.2%; }
+.review-mark.directions { left: 33.8%; top: 67.5%; width: 52.5%; height: 11.5%; }
+.first-reaction { margin: 14px 0 28px; padding: 12px 16px; border-left: 4px solid #e69579; background: #2d2523; }
+.first-reaction small { color: #e9b19d; }
+.first-reaction p { margin: 4px 0; font-size: 18px; font-weight: 650; }
+.first-reaction a, .history-request { font-size: 14px; }
+.history h3 { margin: 0 0 8px; font-size: 22px; }
+.revision-brief { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 12px 0 16px; }
+.revision-brief b, .revision-check b { color: #bceada; }
+.revision-brief p, .revision-quote { margin: 0; }
+.revision-quote { white-space: pre-line; }
+.history .revision-check { margin: 14px 0 0; }
+.revision-links { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; font-size: 14px; }
+.next-revision { margin: 14px 0 0; padding: 7px 12px; font: inherit; font-size: 14px; color: #eaf7f1; background: #263932; border: 1px solid #55766c; border-radius: 7px; cursor: pointer; }
 .history-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .history-controls[hidden] { display: none; }
 .history-controls button { padding: 6px 12px; font: inherit; font-size: 14px; border-radius: 20px; border: 1px solid #526061; background: transparent; color: #e4eded; cursor: pointer; }

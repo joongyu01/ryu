@@ -22,16 +22,38 @@ const versions = {
 };
 
 const comparisons = [
-  { before: "first", after: "zoom", request: "m73" },
-  { before: "first", after: "desktop", request: "m30" },
-  { before: "desktop", after: "scenes", request: "m50" },
-  { before: "scenes", after: "checks", request: "m65" },
-  { before: "checks", after: "zoom", request: "m73" },
+  {
+    before: "first", after: "desktop", request: "m30",
+    obstacle: "예빈님은 PC에서 Antigravity를 쓸 건데, 초판은 ChatGPT 앱부터 설치하라고 해요.",
+    check: "Antigravity에 폴더를 연결하는 카드는 생겼어요. 처음 쓰는 사람이 버튼 위치까지 짚을 수 있을까요?",
+  },
+  {
+    before: "desktop", after: "scenes", request: "m50",
+    obstacle: "설명을 읽고 앱으로 돌아가니, 어느 버튼을 누를 차례였는지 다시 찾아야 해요.",
+    check: "한 번에 한 장면을 보고 직접 넘길 수 있어요. 중간에 멈췄다가 돌아오면 어떤 동작까지 했는지도 알 수 있을까요?",
+  },
+  {
+    before: "scenes", after: "checks", request: "m65",
+    obstacle: "‘입력한 문장 읽기’와 ‘보내기’가 한 장면에 있어요. 하나만 끝냈을 때 표시할 곳이 없어요.",
+    check: "읽기를 체크해 보세요. ‘보내기’만 남아요. 이제 입력칸 오른쪽의 작은 전송 버튼도 눈에 잘 들어오나요?",
+  },
+  {
+    before: "checks", after: "zoom", request: "m73",
+    obstacle: "다음 할 일은 알겠는데, 캡처에서는 눌러야 할 화살표가 입력칸 끝에 너무 작게 보여요.",
+    check: "실습을 열고 재생 버튼에서 손을 떼 보세요. 움짤이 저절로 움직이고 파란 화살표가 확대되면 두 가지 요청을 모두 확인한 거예요.",
+  },
+  {
+    before: "first", after: "zoom", request: "m73",
+    obstacle: "초판을 다시 보면 폴더를 열고 문장을 보내는 일을 대부분 글로 설명해요.",
+    check: "두 화면을 처음 쓰는 사람에게 보여주고 ‘다음에 어디를 누르겠어요?’라고 물어보세요. 망설이는 부분이 다음 수정 요청이 돼요.",
+  },
 ];
 const historySection = document.querySelector(".history");
 const controls = historySection.querySelector(".history-controls");
 const buttons = [...controls.querySelectorAll("button")];
-const panels = historySection.querySelectorAll("figure");
+const panels = historySection.querySelectorAll(".history-pair figure");
+const nextRevision = historySection.querySelector(".next-revision");
+let activeIndex = 0;
 
 function showVersion(panel, key, side, compareSendButton) {
   const version = versions[key];
@@ -43,13 +65,26 @@ function showVersion(panel, key, side, compareSendButton) {
   img.src = "assets/history/" + (compareSendButton ? "small-send" : key + "-detail") + ".webp";
 }
 
+function selectRevision(index) {
+  activeIndex = index;
+  const pair = comparisons[index];
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  showVersion(panels[0], pair.before, "이전", pair.after === "zoom" && pair.before === "checks");
+  showVersion(panels[1], pair.after, "이후", false);
+  historySection.querySelector(".history-request").href = "#" + pair.request;
+  historySection.querySelector(".obstacle").textContent = pair.obstacle;
+  historySection.querySelector(".revision-quote").textContent = document.querySelector("#" + pair.request + " .verbatim").textContent;
+  historySection.querySelector(".revision-check span").textContent = pair.check;
+  historySection.querySelector(".try-revision").href = index === 0 ? "./#start/5" : "./#start/9";
+  nextRevision.textContent = ["다음 수정 보기 →", "다음 수정 보기 →", "다음 수정 보기 →", "처음과 마지막 비교 →", "첫 수정 다시 보기 ↺"][index];
+}
 buttons.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    const pair = comparisons[index];
-    buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
-    showVersion(panels[0], pair.before, "이전", pair.after === "zoom" && pair.before === "checks");
-    showVersion(panels[1], pair.after, "이후", false);
-    historySection.querySelector(".history-request").href = "#" + pair.request;
-  });
+  button.addEventListener("click", () => selectRevision(index));
+});
+nextRevision.addEventListener("click", () => {
+  selectRevision((activeIndex + 1) % comparisons.length);
+  buttons[activeIndex].focus({ preventScroll: true });
+  controls.scrollIntoView({ block: "start" });
 });
 controls.hidden = false;
+nextRevision.hidden = false;
