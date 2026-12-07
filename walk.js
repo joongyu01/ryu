@@ -32,7 +32,7 @@ function route(id, index) {
 function refreshMotion() {
   const step = walks[activeId][activeIndex];
   const img = find(".walk-pic img");
-  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif");
+  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + (step.file === "start-1" ? "?v=2" : "");
   img.alt = step.title + " — " + step.tip;
   find(".motion").textContent = paused ? "▶ 움직임 보기" : "Ⅱ 일시 정지";
 }
