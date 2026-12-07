@@ -1,0 +1,49 @@
+@font-face {
+  font-family: Practice;
+  src: url(assets/pretendard.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { color-scheme: dark; background: #15191a; color: #ebeded; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 Practice, system-ui, sans-serif; overflow-wrap: anywhere; }
+a { color: #a1caff; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #a1caff; outline-offset: 4px; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 13px max(18px, calc((100% - 1000px) / 2)); border-bottom: 1px solid #363b3d; }
+.bar a { color: #dae0df; font-size: 14px; }
+main { max-width: 840px; padding: 32px 24px 80px; margin: auto; }
+h1, h2 { line-height: 1.25; letter-spacing: -.04em; }
+h1 { font-size: clamp(27px, 4vw, 40px); margin: 5px 0 10px; }
+h2 { margin: 0 0 12px; font-size: 25px; }
+header p, figcaption, .by, nav p { color: #afb9ba; }
+header p { margin: 0 0 18px; }
+figure { margin: 18px 0; }
+figure img { width: 100%; max-width: 670px; display: block; height: auto; border: 1px solid #393e3f; border-radius: 10px; margin: auto; }
+figcaption { font-size: 14px; text-align: center; margin: 7px 0 0; }
+summary { cursor: pointer; font-weight: 650; }
+.shots { padding: 12px 0 19px; border-bottom: 1px solid #343a3a; }
+.thread { padding-top: 32px; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 24px; font-size: 14px; }
+.turn { margin: 26px 0; scroll-margin-top: 22px; }
+.by { display: flex; align-items: center; gap: 8px; font-size: 12px; margin-bottom: 5px; }
+.by b { font-weight: 650; }
+.user .by { justify-content: flex-end; }
+.user .bubble { margin-left: auto; background: #2a2d2e; padding: 10px 17px; border-radius: 19px; width: fit-content; max-width: 88%; }
+.bubble > :first-child { margin-top: 0; }
+.bubble > :last-child { margin-bottom: 0; }
+.bubble p, .bubble li { margin-top: .5em; margin-bottom: .55em; }
+.bubble li p { margin: 0; }
+.verbatim { white-space: pre-wrap; }
+.bubble table { width: 100%; border-collapse: collapse; font-size: .94em; }
+.bubble th, .bubble td { border: 1px solid #495051; text-align: left; padding: 7px; }
+.bubble blockquote { margin: 10px 0; padding: 0 12px; border-left: 3px solid #8a989a; }
+.bubble blockquote small { display: block; color: #afb9ba; }
+.bubble code { background: #343738; border-radius: 3px; padding: 1px 4px; }
+.pic img { display: block; max-width: 100%; height: auto; max-height: 340px; }
+footer { margin-top: 34px; }
+@media (max-width: 600px) {
+  main { padding: 20px 15px 42px; }
+  .user .bubble { max-width: 97%; }
+  .bubble table { font-size: 13px; }
+  .bubble th, .bubble td { padding: 4px; }
+}
