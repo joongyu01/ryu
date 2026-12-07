@@ -1,73 +1,207 @@
 <!doctype html>
 <html lang="ko">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>두더지 정원</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#e4edd9;color:#243a29;font:18px/1.6 "DM Sans","Malgun Gothic",sans-serif;text-align:center}main{max-width:510px;margin:5vh auto;padding:24px}h1{font-size:clamp(2rem,8vw,3.5rem);margin:0}p{margin:.6rem 0}button{font:inherit;cursor:pointer}#board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;padding:16px;border-radius:24px;background:#a0bb82}.hole{border:0;background:#6f5543;border-radius:50%;aspect-ratio:1.4;color:white;font-size:clamp(1.5rem,8vw,3rem);box-shadow:inset 0 7px #4d392d}.hole:disabled{cursor:default}.go{background:#204e3b;color:white;border:0;padding:10px 28px;border-radius:24px;font-weight:bold}.go:disabled{opacity:.65}button:focus-visible{outline:4px solid #fcab26;outline-offset:3px}
-</style>
-<main>
-<h1>두더지 정원</h1>
-<p>20초 동안 두더지가 보이는 구멍을 눌러요.</p>
-<strong>점수 <span id="score">0</span>점 · 남은 시간 <span id="time">20</span>초</strong>
-<div id="board" aria-label="두더지 구멍"></div>
-<button id="start" class="go">게임 시작</button>
-<p id="message" role="status"></p>
-</main>
-<script>
-const board = document.querySelector('#board');
-const start = document.querySelector('#start');
-const score = document.querySelector('#score');
-const time = document.querySelector('#time');
-const message = document.querySelector('#message');
-let active = -1, points = 0, deadline = 0, timer, nextMove;
-const holes = Array.from({length: 9}, (_, i) => {
-  const hole = document.createElement('button');
-  hole.className = 'hole';
-  hole.disabled = true;
-  hole.setAttribute('aria-label', (i + 1) + '번 구멍');
-  hole.onclick = () => {
-    if (Date.now() >= deadline || active !== i) return;
-    score.textContent = ++points;
-    move();
-  };
-  board.append(hole);
-  return hole;
-});
-function clearHole() {
-  if (active < 0) return;
-  holes[active].textContent = '';
-  holes[active].setAttribute('aria-label', (active + 1) + '번 구멍');
-}
-function move() {
-  clearHole();
-  active = (active + 1 + Math.floor(Math.random() * 8)) % 9;
-  holes[active].textContent = '🐹';
-  holes[active].setAttribute('aria-label', (active + 1) + '번 구멍에 두더지');
-  nextMove = Date.now() + 950;
-}
-start.onclick = () => {
-  points = 0;
-  score.textContent = 0;
-  time.textContent = 20;
-  deadline = Date.now() + 20000;
-  start.disabled = true;
-  message.textContent = '';
-  holes.forEach(h => h.disabled = false);
-  move();
-  timer = setInterval(() => {
-    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    time.textContent = left;
-    if (left === 0) {
-      clearInterval(timer);
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>두더지 정원</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 80%, #59416c, transparent 58%), #241f32;
+      color: #fffbef;
+      font:
+        17px/1.6 system-ui,
+        "Malgun Gothic",
+        sans-serif;
+      text-align: center;
+    }
+    main {
+      max-width: 510px;
+      margin: clamp(18px, 4vh, 42px) auto;
+      padding: 16px 22px 28px;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 7vw, 3.6rem);
+      letter-spacing: -0.07em;
+      margin: 0;
+    }
+    p {
+      margin: 0.5rem 0;
+      color: #e4ddeb;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      color: #423648;
+      background: #f8f1db;
+      padding: 10px 20px;
+      border-radius: 13px 13px 5px 5px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .stats b {
+      font-size: 22px;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 6px 0 22px;
+      padding: 22px 18px 25px;
+      border-radius: 6px 6px 22px 22px;
+      background:
+        radial-gradient(#67724740 1px, transparent 1px),
+        linear-gradient(130deg, #c5d9a2, #aac591);
+      background-size:
+        12px 12px,
+        100% 100%;
+      box-shadow:
+        0 6px #80916b,
+        0 15px 20px #17102155;
+    }
+    .hole {
+      position: relative;
+      border: 0;
+      background: linear-gradient(#605141, #826650);
+      border-radius: 50%;
+      aspect-ratio: 1.55;
+      box-shadow:
+        inset 0 7px #4c3c34,
+        0 3px #e3e7bc;
+      overflow: hidden;
+    }
+    .hole:disabled {
+      cursor: default;
+    }
+    .mole {
+      position: absolute;
+      inset: 13% 17% -20%;
+      border-radius: 52% 52% 40% 40%;
+      background:
+        radial-gradient(ellipse at 27% 57%, #e5967c 0 8%, transparent 9%),
+        radial-gradient(ellipse at 73% 57%, #e5967c 0 8%, transparent 9%),
+        radial-gradient(circle at 34% 42%, #382c37 0 4%, transparent 6%),
+        radial-gradient(circle at 66% 42%, #382c37 0 4%, transparent 6%),
+        linear-gradient(120deg, #eac19b, #c7946d);
+      box-shadow: inset 0 2px #f7d8af;
+    }
+    .mole:after {
+      content: "";
+      position: absolute;
+      background: #613f41;
+      border-radius: 50%;
+      width: 15%;
+      height: 10%;
+      left: 42%;
+      top: 53%;
+    }
+    .go {
+      background: #e9d9ff;
+      color: #3d2a4a;
+      border: 0;
+      padding: 11px 30px;
+      border-radius: 12px;
+      font-weight: 750;
+    }
+    .go:disabled {
+      opacity: 0.6;
+    }
+    .guide-link {
+      color: #d5c5e6;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffc47d;
+      outline-offset: 3px;
+    }
+    .intro {
+      margin-bottom: 20px;
+    }
+  </style>
+  <main
+    ><a href="../#game" class="guide-link">← 게임 만들기 실습</a
+    ><h1>두더지 정원</h1>
+    <p class="intro">20초 동안 두더지가 보이는 구멍을 눌러요.</p>
+    <div class="stats"
+      ><span>점수 <b id="score">0</b>점</span
+      ><span>남은 시간 <b id="time">20</b>초</span></div
+    >
+    <div id="board" aria-label="두더지 구멍"></div>
+    <button id="start" class="go">게임 시작</button>
+    <p id="message" role="status"></p
+  ></main>
+  <script>
+    const board = document.querySelector("#board");
+    const start = document.querySelector("#start");
+    const score = document.querySelector("#score");
+    const time = document.querySelector("#time");
+    const message = document.querySelector("#message");
+    let active = -1,
+      points = 0,
+      deadline = 0,
+      timer,
+      nextMove;
+    const holes = Array.from({ length: 9 }, (_, i) => {
+      const hole = document.createElement("button");
+      hole.className = "hole";
+      hole.disabled = true;
+      hole.setAttribute("aria-label", i + 1 + "번 구멍");
+      hole.onclick = () => {
+        if (Date.now() >= deadline || active !== i) return;
+        score.textContent = ++points;
+        move();
+      };
+      board.append(hole);
+      return hole;
+    });
+    function clearHole() {
+      if (active < 0) return;
+      holes[active].textContent = "";
+      holes[active].setAttribute("aria-label", active + 1 + "번 구멍");
+    }
+    function move() {
       clearHole();
-      active = -1;
-      holes.forEach(h => h.disabled = true);
-      start.disabled = false;
-      start.textContent = '다시 시작';
-      message.textContent = '시간 끝! 두더지를 ' + points + '마리 잡았어요.';
-    } else if (Date.now() >= nextMove) move();
-  }, 80);
-};
-</script>
+      active = (active + 1 + Math.floor(Math.random() * 8)) % 9;
+      const mole = document.createElement("span");
+      mole.className = "mole";
+      holes[active].append(mole);
+      holes[active].setAttribute("aria-label", active + 1 + "번 구멍에 두더지");
+      nextMove = Date.now() + 950;
+    }
+    start.onclick = () => {
+      points = 0;
+      score.textContent = 0;
+      time.textContent = 20;
+      deadline = Date.now() + 20000;
+      start.disabled = true;
+      message.textContent = "";
+      holes.forEach((h) => (h.disabled = false));
+      move();
+      timer = setInterval(() => {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        time.textContent = left;
+        if (left === 0) {
+          clearInterval(timer);
+          clearHole();
+          active = -1;
+          holes.forEach((h) => (h.disabled = true));
+          start.disabled = false;
+          start.textContent = "다시 시작";
+          message.textContent =
+            "시간 끝! 두더지를 " + points + "마리 잡았어요.";
+        } else if (Date.now() >= nextMove) move();
+      }, 80);
+    };
+  </script>
 </html>

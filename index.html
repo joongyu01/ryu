@@ -1,87 +1,529 @@
 <!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="예빈님과 함께하는 첫 AI 에이전트 실습. 폴더를 정리하고 영수증을 검토하고 나만의 게임을 공개해요.">
-<title>나의 첫 AI 작업실</title>
-<link rel="stylesheet" href="style.css">
-<script src="guide.js" defer></script>
-</head>
-<body>
-<header class="bar"><a href="#start">✳ &nbsp;나의 첫 AI 작업실</a><a href="game/" target="_blank" rel="noopener">예제 게임 ↗</a></header>
-<div class="layout"><aside><nav aria-label="실습 순서">
-<a href="#start">첫 프롬프트 보내기</a>
-<a href="#sort">폴더 정리하기</a>
-<a href="#work">영수증으로 경비표 만들기</a>
-<a href="#game">나만의 게임 만들기</a>
-<a href="#signup">GitHub 처음 가입하기</a>
-<a href="#publish">게임을 링크로 공유하기</a>
-</nav></aside><main id="guide" tabindex="-1">
-<section id="start">
-<div class="hero"><div><h1>AI와 함께하는<br>첫 작업실</h1><p>예빈님, 파일 여덟 개를 일일이 열어 보는 대신 AI에게 먼저 살펴봐 달라고 하면 어떨까요? 오늘은 파일이 섞인 작은 폴더 하나로 시작해요.</p></div><figure><img src="sample.jpg" alt="연못 건너편에 보이는 중국식 건축물"><figcaption>IMG_0314.jpg · 실습 폴더 속 사진</figcaption></figure></div>
-<h2>먼저, AI가 볼 폴더를 열어요</h2>
-<p>윈도우 PC에서 이 안내와 AI 앱을 함께 열어 두세요. 여기서는 설명을 읽고, 실제 요청은 AI 앱의 대화창에서 보내요.</p>
-<ol><li><a download href="practice.zip">연습 파일 내려받기 (.zip)</a>를 누르세요. <b>파일 탐색기 → 다운로드</b>에서 <b>practice.zip</b>을 찾아 마우스 오른쪽 버튼을 누르고 <b>모두 압축 풀기 → 압축 풀기</b>를 선택해요. 열린 폴더에 사진과 문서가 섞인 파일 8개가 보이면 준비됐어요.</li>
-<li>ChatGPT 데스크톱 앱을 열고 로그인하세요. 처음이라면 <a href="https://chatgpt.com/download/" target="_blank" rel="noopener">공식 다운로드 페이지</a>에서 Windows용 앱을 설치한 뒤 돌아오세요.</li>
-<li>앱에서 <b>Codex → 새 채팅(New chat)</b>을 선택해요. 작업 위치 선택 메뉴에서 <b>폴더 열기(Open folder)</b> 또는 <b>프로젝트 추가</b>를 눌러 방금 압축을 푼 <b>practice</b> 폴더를 고르세요. ChatGPT 화면을 쓰고 있다면 입력창 위에서 <b>작업(Work)</b>을 선택하고 같은 폴더를 연결해요.</li></ol>
-<h2>첫 문장을 보내 볼까요?</h2><p><b>프롬프트</b>는 AI에게 건네는 부탁이에요. 아래 <b>문장 복사</b>를 누른 다음 앱 하단의 메시지 입력칸을 클릭하세요. <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여넣고 <b>전송 ↑</b>을 눌러요.</p>
-<blockquote>지금 열린 연습 폴더에 파일이 몇 개 있어? 파일 이름을 보여줘. 아직 파일은 옮기지 말아줘.</blockquote>
-<p class="check"><b>화면에서 확인해요</b> 답에 파일 8개와 IMG_0314.jpg가 보이나요? 탐색기의 목록과 같다면 AI가 예빈님과 같은 폴더를 보고 있어요.</p>
-<details><summary>“파일이 보이지 않아요”라는 답이 왔어요</summary><p>탐색기에서 파일 8개가 바로 보이는 폴더를 열고 주소 표시줄을 눌러 위치를 확인해요. AI 앱에서 그 위치를 작업 폴더로 다시 선택한 뒤 같은 문장을 보내세요.</p></details>
-</section>
-
-<section id="sort"><h1>폴더 정리하기</h1><p>예빈님, <b>IMG_0316.jpg</b>를 두 번 눌러 보세요. 이름만 보면 풍경 사진 같지만 열어 보면 영수증이에요. 이 차이를 AI도 알아볼까요?</p>
-<h2>먼저 정리 계획을 받아요</h2><p>방금 쓴 대화창에 이어서 보내세요.</p>
-<blockquote>이 폴더의 파일 8개를 열어 내용을 살펴봐. 사진, 영수증, 메모 중 어디에 넣을지 파일별로 제안하고 이유도 짧게 알려줘. 내가 확인할 때까지 파일은 옮기지 마.</blockquote>
-<p>답에서 <b>IMG_0316.jpg</b>를 찾아보세요. AI가 사진으로 골랐다면 “IMG_0316.jpg를 열어 안에 적힌 내용을 보고 다시 분류해줘”라고 말해도 돼요.</p>
-<h2>이제 실제로 옮겨 봐요</h2>
-<blockquote>좋아. 이 연습 폴더 안에 사진, 영수증, 메모 폴더를 만들고 방금 확인한 기준으로 파일을 옮겨줘. 파일 이름은 유지하고, 끝나면 각 폴더에 몇 개씩 있는지 알려줘.</blockquote>
-<p class="check"><b>탐색기에서 확인해요</b> 폴더를 다시 열어 보세요. 사진 2개, 영수증 3개, 메모 3개면 맞아요. 이제 AI에게 부탁한 일이 내 컴퓨터에서 실제로 끝났어요.</p>
-<details><summary>프롬프트를 내 말로 쓰려면?</summary><p><b>무엇을 보고 → 무엇을 해서 → 어떤 결과를 줄지</b>만 말해도 충분해요. 방금 요청에서는 ‘이 폴더의 파일 8개’가 재료, ‘내용을 보고 분류’가 할 일, ‘세 폴더에 옮기기’가 결과였어요. 먼저 보고 싶은 단계가 있으면 “계획부터 보여줘”를 붙여 보세요.</p></details>
-</section>
-
-<section id="work"><h1>영수증으로 경비표 만들기</h1><p>예빈님, 월말에 영수증을 한 장씩 열어 금액을 옮겨 적는다고 생각해 볼까요? 방금 모아 둔 영수증 세 장으로 그 일을 한번 맡겨 봐요.</p>
-<h2>엑셀로 열 수 있는 파일을 부탁해요</h2><p>같은 대화창에 아래 문장을 보내세요. CSV는 엑셀에서 행과 열로 열리는 표 파일이에요.</p>
-<blockquote>영수증 폴더의 파일 3개를 읽고 이 연습 폴더에 경비초안.csv를 만들어줘. 열은 날짜, 가게, 품목, 결제금액(원), 원본파일명 순서로 해줘. 금액은 숫자로 쓰고, 영수증에 없는 정보는 ‘확인 필요’라고 적어줘. 엑셀에서 한글이 잘 열리게 UTF-8 BOM으로 저장해줘. 답에는 전체 합계도 알려줘.</blockquote>
-<h2>AI가 만든 표를 검토해요</h2><p>탐색기에서 <b>경비초안.csv</b>를 두 번 눌러요. 엑셀이 없으면 AI에게 “방금 저장한 표를 이 대화에도 보여줘”라고 보내세요. 한 행의 <b>원본파일명</b>을 찾아 그 영수증과 금액을 맞춰 봐요.</p>
-<details><summary>정답과 대조하기</summary><p>종이숲 문구점 6,000원, 오후 찻집 4,500원, 새봄 베이커리 5,000원으로 <b>총 15,500원</b>이에요. 베이커리 영수증에는 날짜가 없으니 그 칸은 ‘확인 필요’가 맞아요.</p></details>
-<p class="check"><b>내 일에 가져간다면</b> 예빈님이 다음 달에 또 쓸 양식이 있다면 “열 순서는 우리 양식대로 바꿔줘”라고 한 줄만 더 해 보세요. 원본파일명 열을 남겨 두면 숫자가 의심될 때 어느 영수증을 다시 볼지도 바로 알 수 있어요.</p>
-</section>
-
-<section id="game"><h1>나만의 게임 만들기</h1><p>예빈님, 이번에는 만드는 사람이 되어 볼까요? <a href="game/" target="_blank" rel="noopener">두더지 정원 한 판 해보기 ↗</a>를 눌러 20초 동안 놀아 보세요. 너무 빠르거나 바꾸고 싶은 부분 하나를 기억해 두세요.</p>
-<h2>어떤 파일을 만들게 될까요?</h2><p>방금 본 게임에서 제목과 버튼의 자리를 잡아 주는 게 <b>HTML</b>이에요. 두더지를 눌렀을 때 점수를 올리는 동작은 <b>JavaScript(자바스크립트)</b>가 맡아요. 예빈님은 원하는 규칙을 말해 주세요. AI가 두 가지를 파일 하나에 담아 줄 거예요.</p>
-<details><summary>Node.js나 Python도 설치해야 하나요?</summary><p>이 게임은 크롬이나 엣지가 파일을 열고 바로 실행해 줘서 따로 설치할 게 없어요. <b>Node.js(노드 제이에스)</b>는 브라우저 밖에서도 자바스크립트를 실행하게 해 주는 도구예요. <b>Python(파이썬)</b>은 여러 영수증의 금액을 더하는 일처럼 컴퓨터에 시킬 일을 적는 프로그래밍 언어예요. 오늘은 이름을 알아보는 정도면 충분해요.</p></details>
-<h2>게임 전용 폴더를 준비해요</h2><p>탐색기에서 <b>바탕 화면 → 새로 만들기 → 폴더</b>를 선택하고 이름을 <b>my-first-game</b>으로 적어요. AI 앱에서 <b>새 채팅 → 작업 폴더 선택</b>을 눌러 이 빈 폴더를 연결하세요.</p>
-<blockquote>이 폴더에 20초짜리 두더지 잡기 게임을 만들어줘. 9개 구멍 중 한 곳에 나타난 두더지를 누르면 1점이야. 남은 시간, 점수, 다시 시작 버튼을 보여줘. 휴대폰에서도 누를 수 있게 해줘. 그림과 동작을 모두 담은 index.html 파일 하나로 저장해줘. 완성되면 내가 파일을 여는 방법도 알려줘.</blockquote>
-<p><b>index.html</b>은 브라우저가 여는 첫 화면 파일이에요. 탐색기에서 그 파일을 두 번 누른 뒤 게임 시작을 눌러요. 두더지를 누르면 1점이 오르는지, 시간이 끝나면 다시 시작할 수 있는지 확인해 보세요.</p>
-<h2>예빈님 취향으로 한 가지 바꿔요</h2><p>아래 ‘딸기’를 원하는 것으로 바꿔 보내도 돼요. 답이 오면 게임 창에서 <kbd>Ctrl</kbd> + <kbd>R</kbd>을 눌러 새로고침하고 한 판 더 해 보세요.</p>
-<blockquote>두더지 대신 딸기 🍓가 나타나게 바꿔줘. 게임 이름도 ‘딸기 수확’으로 바꿔서 같은 index.html에 저장해줘.</blockquote>
-<p class="check"><b>다음 단계로 갈 준비</b> 바뀐 이름이 보이고 다시 플레이할 수 있나요? 이제 예빈님 컴퓨터에 있는 이 게임을 다른 사람도 열 수 있게 해 볼게요.</p>
-</section>
-
-<section id="signup"><h1>GitHub 처음 가입하기</h1><p>예빈님 게임을 올릴 자리를 만들어 볼까요? 이메일을 받을 수 있는 PC에서 시작하면 편해요. 이미 GitHub 계정이 있으면 로그인한 뒤 <a href="#publish">게임 올리기</a>로 넘어가세요.</p>
-<h2>GitHub에 로그인하면 무엇이 연결될까요?</h2><p><b>GitHub(깃허브)</b>는 파일과 수정 기록을 온라인에 보관하는 곳이에요. <b>GitHub Pages(페이지스)</b>는 그중 웹페이지 파일을 사람들이 주소로 열어 볼 수 있게 해 줘요. 오늘은 예빈님이 GitHub에 로그인해서 게임 파일 하나만 직접 올려요. AI 앱과 GitHub를 따로 연결할 필요는 없어요.</p>
-<details><summary>나중에 “GitHub 연동”이라는 말이 나오면?</summary><p>로그인은 “이 계정이 내 계정이에요”라고 확인하는 단계예요. 연동은 별도 동의 화면에서 “이 앱이 내 저장소에서 이런 일을 해도 돼요”라고 권한을 주는 단계예요. 나중에 AI에게 게임 파일 업로드도 맡길 때는 연결 화면에 적힌 계정, 저장소 이름, 읽기·쓰기 권한을 보고 고르면 돼요.</p></details>
-<h2>이메일로 무료 계정을 만들어요</h2>
-<ol><li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHub 가입 화면 열기 ↗</a>를 누르세요. 새 탭이 열리니 이 안내와 번갈아 보면 돼요. 이메일로 가입하려면 <b>Email</b> 칸에 평소 확인할 수 있는 주소를 입력하세요.</li>
-<li><b>Password</b> 칸에는 GitHub에서 쓸 새 비밀번호를, <b>Username</b> 칸에는 공개할 별명을 적어요. 예를 들어 <b>garden-player</b>처럼 영문과 하이픈을 쓸 수 있어요. 이미 누가 쓰는 이름이라면 숫자를 더해 보세요. 이 이름은 나중에 기본 게임 주소 <b>내별명.github.io/my-first-game/</b>에도 들어가요.</li>
-<li><b>Your Country/Region</b>에서 거주 국가를 선택하세요. 한국이라면 <b>Korea, South</b>예요. 사람인지 확인하는 문제가 나오면 안내대로 풀고 <b>Create account</b>를 누르세요.</li>
-<li>가입에 쓴 메일함에서 <b>GitHub</b>가 보낸 인증 메일을 열어요. 코드가 오면 <b>GitHub 가입 탭</b>으로 돌아가 입력하고, 확인 링크가 오면 메일 안의 링크를 누르세요. 메일이 안 보이면 스팸함도 살펴보세요.</li></ol>
-<p class="check"><b>가입이 끝났는지 확인해요</b> GitHub 오른쪽 위의 프로필 그림을 눌러 방금 정한 사용자 이름이 보이는지 확인하세요. 로그인 화면이 나오면 가입한 계정으로 <b>Sign in</b>하면 돼요. 이제 이 안내 탭으로 돌아와 아래 버튼을 누르세요.</p>
-<p class="refs"><a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github" target="_blank" rel="noopener">GitHub 공식 가입 도움말 ↗</a></p>
-</section>
-
-<section id="publish"><h1>게임을 링크로 공유하기</h1><p>지금 게임 창의 주소가 <b>file:///</b>로 시작하나요? 그 주소는 예빈님 컴퓨터 안의 위치예요. 이번에는 친구가 자기 휴대폰에서 열 수 있는 웹 주소를 만들어 봐요. 파일을 인터넷에 올려 이렇게 쓸 수 있게 하는 일을 <b>배포</b>라고 해요.</p>
-<h2>게임 파일을 GitHub에 올려요</h2>
-<ol><li><a href="https://github.com/new" target="_blank" rel="noopener">새 저장소 만들기</a>를 열어요. 저장소는 인터넷에서 내 파일을 보관할 공간이에요. <b>Owner</b>가 본인 계정인지 확인하고 <b>Repository name</b>에 <b>my-first-game</b>을 입력해요. <b>Public</b>을 선택하고 <b>Add README</b>를 켠 뒤 <b>Create repository</b>를 눌러요.</li>
-<li>새 저장소의 <b>Code → Add file → Upload files</b>를 눌러요. 탐색기의 <b>my-first-game</b> 폴더를 열고 그 안의 <b>index.html 하나만</b> 업로드 칸으로 끌어 놓으세요. <b>Commit changes</b>를 눌러 저장해요. 여기서 <b>커밋(commit)</b>은 이번 변경을 기록으로 남긴다는 뜻이에요. Code 화면에서 README.md 옆에 index.html이 보이면 맞아요.</li></ol>
-<h2>공개 주소를 켜고 직접 접속해요</h2>
-<ol><li>방금 만든 저장소 위쪽의 <b>Settings</b>를 누르고 왼쪽 메뉴에서 <b>Pages</b>를 찾아요.</li><li><b>Build and deployment</b> 아래 <b>Source</b>를 <b>Deploy from a branch</b>로 선택해요. <b>Branch</b>에서 <b>main</b>, 옆 칸에서 <b>/ (root)</b>를 고르고 <b>Save</b>를 눌러요.</li><li>몇 분 뒤 같은 Pages 화면을 새로고침하고 <b>Visit site</b>를 눌러요. 열린 게임 페이지의 주소를 복사해서 휴대폰으로 열어 보세요. 거기서도 점수가 올라가면 예빈님 게임이 공개된 거예요.</li></ol>
-<details><summary>게임 대신 404가 보이거나 첫 화면이 비어 있어요</summary><p>저장소의 <b>Actions</b> 탭에서 Pages 배포가 초록색 체크로 끝났는지 보세요. 끝났는데도 안 열리면 <b>Code</b> 탭 첫 화면에 소문자 <b>index.html</b>이 있는지 확인해요. 폴더째 올렸다면 그 안의 index.html을 첫 화면에 다시 업로드하세요.</p></details>
-<p class="check"><b>게임을 고친 다음에는</b> 같은 저장소에서 수정한 index.html을 같은 이름으로 다시 업로드하고 Commit changes를 누르세요. 배포가 끝나면 처음 보낸 링크에서 새 버전을 즐길 수 있어요.</p>
-<p class="refs">버튼 이름을 다시 보고 싶을 때 &nbsp; <a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">앱 시작 안내</a> · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub Pages 공식 안내</a></p>
-</section>
-<div id="turn"><a id="back">← 이전</a><a id="next"></a></div>
-</main></div><footer class="photo-credit"><a href="https://github.com/joongyu01/ryu#사진-출처">실습 사진 출처</a></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="예빈님과 함께하는 첫 AI 에이전트 실습. 폴더를 정리하고 영수증을 검토하고 나만의 게임을 공개해요."
+      name="description"
+    />
+    <title>나의 첫 AI 작업실</title>
+    <link href="style.css?v=3" rel="stylesheet" />
+    <script defer="" src="guide.js?v=3"></script>
+  </head>
+  <body
+    ><a class="skip" href="#guide">본문으로 이동</a
+    ><header class="top"
+      ><a class="brand" href="#start"
+        ><i aria-hidden="true" class="brandmark">✳</i>나의 첫 AI 작업실</a
+      ><div class="topactions"
+        ><a download="" href="practice.zip">연습 파일 ↓</a
+        ><a href="game/" rel="noopener" target="_blank">예제 게임 ↗</a></div
+      ></header
+    ><div class="shell"
+      ><aside
+        ><div class="course"
+          ><i aria-hidden="true" class="orbitmark">◉</i
+          ><div><b>Antigravity</b><small>PC 실습 가이드</small></div></div
+        ><nav aria-label="실습 목차"
+          ><p>Antigravity 시작</p
+          ><a href="#start"><span class="number">01</span>첫 프롬프트 보내기</a
+          ><p>파일과 업무</p
+          ><a href="#sort"><span class="number">02</span>폴더 정리하기</a
+          ><a href="#work"><span class="number">03</span>경비표 만들기</a
+          ><p>게임 제작과 배포</p
+          ><a href="#game"><span class="number">04</span>미니게임 만들기</a
+          ><a href="#signup"><span class="number">05</span>GitHub 가입하기</a
+          ><a href="#publish"
+            ><span class="number">06</span>게임 배포하기</a
+          ></nav
+        ><div class="progress"
+          ><b>내 실습 기록</b><span id="counter"></span
+          ><progress
+            aria-label="완료한 실습 수"
+            max="6"
+            value="0"
+          ></progress></div
+        ><a
+          class="source"
+          href="https://www.skills.google/focuses/163036"
+          rel="noopener"
+          target="_blank"
+          >Antigravity 공식 실습 ↗</a
+        ></aside
+      ><main id="guide" tabindex="-1"
+        ><div class="crumb">실습 가이드 <span>/</span> <b id="crumb"></b></div
+        ><section id="start"
+          ><header class="lessonhero" data-art="folder"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>01</strong> / 06</div
+              ><h1>AI와 첫 대화</h1
+              ><p
+                >예빈님, Antigravity에 실습 폴더를 연결하고 파일 여덟 개를
+                살펴봐 달라고 부탁해 볼까요?</p
+              ><a class="herobtn" download="" href="practice.zip"
+                >연습 파일 받기 <span>↓</span></a
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="folderback"></div
+                ><div class="slip"><b>RECEIPT</b><i></i><i></i><i></i></div
+                ><div class="polaroid"><img alt="" src="sample.jpg" /></div
+                ><div class="folderfront"><i></i><b>practice</b></div></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2><span class="actionnum">01</span>실습 폴더 준비하기</h2
+            ><p
+              >연습 파일을 내려받아 압축을 풀면 사진, 영수증, 메모가 한 폴더에
+              섞여 있어요.</p
+            >
+            <ol
+              ><li
+                ><a download="" href="practice.zip">연습 파일 다운로드 ↓</a>를
+                누르고, 파일 탐색기에서 <b>다운로드</b>를 여세요.</li
+              ><li
+                ><b>practice.zip</b>을 마우스 오른쪽 버튼으로 눌러
+                <b>모두 압축 풀기 → 압축 풀기</b>를 선택하세요. 새로 열린 폴더에
+                파일 8개가 보이면 준비됐어요.</li
+              ></ol
+            > </article
+          ><article class="panel"
+            ><h2
+              ><span class="actionnum">02</span>Antigravity에 폴더 연결하기</h2
+            ><ol
+              ><li
+                >Windows 시작 메뉴에서 <b>Antigravity</b>를 검색해 열고 Google
+                계정으로 로그인하세요. 처음 설치한다면
+                <a
+                  href="https://antigravity.google/download"
+                  rel="noopener"
+                  target="_blank"
+                  >Windows용 앱 다운로드 ↗</a
+                >에서 받으세요.</li
+              ><li
+                >왼쪽 <b>Projects</b> 옆 폴더 모양 <b>＋</b>를 누르세요. 또는
+                위쪽 <b>Select Project → New Project</b>를 선택해요. 폴더 선택
+                창에서 파일 8개가 들어 있는 <b>practice</b> 폴더를 고르세요.
+                <b>Add Folder</b>가 보이면 그 버튼으로 폴더를 추가하고
+                프로젝트를 만드세요.</li
+              ><li
+                >프로젝트 이름 옆 <b>＋ (New Conversation in Project)</b>를 눌러
+                새 대화를 열어요. 이 브라우저 창과 Antigravity를 화면 양쪽에
+                놓으면 복사해서 보내기 편해요.</li
+              ></ol
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">03</span>첫 문장 보내기</h2
+            ><p
+              ><b>프롬프트</b>는 AI에게 건네는 부탁이에요. 아래
+              <b>문장 복사</b>를 누르고, Antigravity 대화 입력칸을 클릭하세요.
+              <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여넣고 <kbd>Enter</kbd>를
+              눌러요. 작업 방식 선택 창이 뜨면 내 폴더에서 실행하는
+              <b>Local</b>을 고르세요.</p
+            >
+            <blockquote
+              >지금 열린 연습 폴더에 파일이 몇 개 있어? 파일 이름을 보여줘. 아직
+              파일은 옮기지 말아줘.</blockquote
+            >
+            <p class="check"
+              ><b>작업 결과 확인</b>답에 파일 8개와 IMG_0314.jpg가 있나요?
+              탐색기의 목록과 같으면 다음 실습으로 가세요.</p
+            >
+            <details
+              ><summary>AI가 파일을 찾지 못했어요</summary
+              ><p
+                >탐색기에서 파일 8개가 보이는 폴더의 주소를 확인해요.
+                Antigravity의 Projects에서 그 폴더를 연결한 뒤 같은 문장을
+                보내세요.</p
+              ></details
+            ></article
+          ></section
+        ><section id="sort"
+          ><header class="lessonhero" data-art="folder"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>02</strong> / 06</div
+              ><h1>폴더 정리하기</h1
+              ><p
+                >예빈님, <b>IMG_0316.jpg</b>를 두 번 눌러 보세요. 이름만 보면
+                풍경 사진 같지만 열어 보면 영수증이에요. 이 차이를 AI도
+                알아볼까요?</p
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="folderback"></div
+                ><div class="slip"><b>RECEIPT</b><i></i><i></i><i></i></div
+                ><div class="polaroid"><img alt="" src="sample.jpg" /></div
+                ><div class="folderfront"><i></i><b>practice</b></div></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2><span class="actionnum">01</span>먼저 정리 계획을 받아요</h2
+            ><p>방금 쓴 대화창에 이어서 보내세요.</p>
+            <blockquote
+              >이 폴더의 파일 8개를 열어 내용을 살펴봐. 사진, 영수증, 메모 중
+              어디에 넣을지 파일별로 제안하고 이유도 짧게 알려줘. 내가 확인할
+              때까지 파일은 옮기지 마.</blockquote
+            >
+            <p
+              >답에서 <b>IMG_0316.jpg</b>를 찾아보세요. AI가 사진으로 골랐다면
+              “IMG_0316.jpg를 열어 안에 적힌 내용을 보고 다시 분류해줘”라고
+              말해도 돼요.</p
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">02</span>이제 실제로 옮겨 봐요</h2>
+            <blockquote
+              >좋아. 이 연습 폴더 안에 사진, 영수증, 메모 폴더를 만들고 방금
+              확인한 기준으로 파일을 옮겨줘. 파일 이름은 유지하고, 끝나면 각
+              폴더에 몇 개씩 있는지 알려줘.</blockquote
+            >
+            <p class="check"
+              ><b>탐색기에서 확인해요</b> 폴더를 다시 열어 보세요. 사진 2개,
+              영수증 3개, 메모 3개면 맞아요. 이제 AI에게 부탁한 일이 내
+              컴퓨터에서 실제로 끝났어요.</p
+            >
+            <details
+              ><summary>프롬프트를 내 말로 쓰려면?</summary
+              ><p
+                ><b>무엇을 보고 → 무엇을 해서 → 어떤 결과를 줄지</b>만 말해도
+                충분해요. 방금 요청에서는 ‘이 폴더의 파일 8개’가 재료, ‘내용을
+                보고 분류’가 할 일, ‘세 폴더에 옮기기’가 결과였어요. 먼저 보고
+                싶은 단계가 있으면 “계획부터 보여줘”를 붙여 보세요.</p
+              ></details
+            >
+          </article></section
+        ><section id="work"
+          ><header class="lessonhero" data-art="receipt"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>03</strong> / 06</div
+              ><h1>영수증으로 경비표 만들기</h1
+              ><p
+                >예빈님, 월말에 영수증을 한 장씩 열어 금액을 옮겨 적는다고
+                생각해 볼까요? 방금 모아 둔 영수증 세 장으로 그 일을 한번 맡겨
+                봐요.</p
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="sheet"
+                  ><b>경비초안.csv</b><i></i><i></i><i></i
+                  ><strong>₩</strong></div
+                ></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2
+              ><span class="actionnum">01</span>엑셀로 열 수 있는 파일을
+              부탁해요</h2
+            ><p
+              >같은 대화창에 아래 문장을 보내세요. CSV는 엑셀에서 행과 열로
+              열리는 표 파일이에요.</p
+            >
+            <blockquote
+              >영수증 폴더의 파일 3개를 읽고 이 연습 폴더에 경비초안.csv를
+              만들어줘. 열은 날짜, 가게, 품목, 결제금액(원), 원본파일명 순서로
+              해줘. 금액은 숫자로 쓰고, 영수증에 없는 정보는 ‘확인 필요’라고
+              적어줘. 엑셀에서 한글이 잘 열리게 UTF-8 BOM으로 저장해줘. 답에는
+              전체 합계도 알려줘.</blockquote
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">02</span>AI가 만든 표를 검토해요</h2
+            ><p
+              >탐색기에서 <b>경비초안.csv</b>를 두 번 눌러요. 엑셀이 없으면
+              AI에게 “방금 저장한 표를 이 대화에도 보여줘”라고 보내세요. 한 행의
+              <b>원본파일명</b>을 찾아 그 영수증과 금액을 맞춰 봐요.</p
+            >
+            <details
+              ><summary>정답과 대조하기</summary
+              ><p
+                >종이숲 문구점 6,000원, 오후 찻집 4,500원, 새봄 베이커리
+                5,000원으로 <b>총 15,500원</b>이에요. 베이커리 영수증에는 날짜가
+                없으니 그 칸은 ‘확인 필요’가 맞아요.</p
+              ></details
+            >
+            <p class="check"
+              ><b>내 일에 가져간다면</b> 예빈님이 다음 달에 또 쓸 양식이 있다면
+              “열 순서는 우리 양식대로 바꿔줘”라고 한 줄만 더 해 보세요.
+              원본파일명 열을 남겨 두면 숫자가 의심될 때 어느 영수증을 다시
+              볼지도 바로 알 수 있어요.</p
+            >
+          </article></section
+        ><section id="game"
+          ><header class="lessonhero" data-art="console"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>04</strong> / 06</div
+              ><h1>나만의 게임 만들기</h1
+              ><p
+                >예빈님, 두더지 정원을 한 판 해 볼까요? 한 판을 마치면 속도나
+                캐릭터처럼 예빈님이 직접 바꿔 보고 싶은 부분을 골라요.</p
+              ><a class="herobtn" href="game/" rel="noopener" target="_blank"
+                >예제 한 판 하기 <span>↗</span></a
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="pad"
+                  ><div class="screen">🐹</div><b>✚</b><i>● ●</i></div
+                ></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2><span class="actionnum">01</span>어떤 파일을 만들게 될까요?</h2
+            ><p
+              >방금 본 게임에서 제목과 버튼의 자리를 잡아 주는 게
+              <b>HTML</b>이에요. 두더지를 눌렀을 때 점수를 올리는 동작은
+              <b>JavaScript(자바스크립트)</b>가 맡아요. 예빈님은 원하는 규칙을
+              말해 주세요. AI가 두 가지를 파일 하나에 담아 줄 거예요.</p
+            >
+            <details
+              ><summary>Node.js나 Python도 설치해야 하나요?</summary
+              ><p
+                >이 게임은 크롬이나 엣지가 파일을 열고 바로 실행해 줘서 따로
+                설치할 게 없어요. <b>Node.js(노드 제이에스)</b>는 브라우저
+                밖에서도 자바스크립트를 실행하게 해 주는 도구예요.
+                <b>Python(파이썬)</b>은 여러 영수증의 금액을 더하는 일처럼
+                컴퓨터에 시킬 일을 적는 프로그래밍 언어예요. 오늘은 이름을
+                알아보는 정도면 충분해요.</p
+              ></details
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">02</span>게임 전용 폴더를 준비해요</h2
+            ><p
+              >탐색기에서 <b>바탕 화면 → 새로 만들기 → 폴더</b>를 선택하고
+              이름을 <b>my-first-game</b>으로 적어요. Antigravity 왼쪽
+              <b>Projects 옆 ＋</b>를 눌러 이 빈 폴더로 새 프로젝트를 만들고,
+              프로젝트 옆 <b>＋</b>로 대화를 열어요.</p
+            >
+            <blockquote
+              >이 폴더에 20초짜리 두더지 잡기 게임을 만들어줘. 9개 구멍 중 한
+              곳에 나타난 두더지를 누르면 1점이야. 남은 시간, 점수, 다시 시작
+              버튼을 보여줘. 휴대폰에서도 누를 수 있게 해줘. 그림과 동작을 모두
+              담은 index.html 파일 하나로 저장해줘. 완성되면 내가 파일을 여는
+              방법도 알려줘.</blockquote
+            >
+            <p
+              ><b>index.html</b>은 브라우저가 여는 첫 화면 파일이에요.
+              탐색기에서 그 파일을 두 번 누른 뒤 게임 시작을 눌러요. 두더지를
+              누르면 1점이 오르는지, 시간이 끝나면 다시 시작할 수 있는지 확인해
+              보세요.</p
+            > </article
+          ><article class="panel"
+            ><h2
+              ><span class="actionnum">03</span>예빈님 취향으로 한 가지
+              바꿔요</h2
+            ><p
+              >아래 ‘딸기’를 원하는 것으로 바꿔 보내도 돼요. 답이 오면 게임
+              창에서 <kbd>Ctrl</kbd> + <kbd>R</kbd>을 눌러 새로고침하고 한 판 더
+              해 보세요.</p
+            >
+            <blockquote
+              >두더지 대신 딸기 🍓가 나타나게 바꿔줘. 게임 이름도 ‘딸기
+              수확’으로 바꿔서 같은 index.html에 저장해줘.</blockquote
+            >
+            <p class="check"
+              ><b>다음 단계로 갈 준비</b> 바뀐 이름이 보이고 다시 플레이할 수
+              있나요? 이제 예빈님 컴퓨터에 있는 이 게임을 다른 사람도 열 수 있게
+              해 볼게요.</p
+            >
+          </article></section
+        ><section id="signup"
+          ><header class="lessonhero" data-art="web"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>05</strong> / 06</div
+              ><h1>GitHub 처음 가입하기</h1
+              ><p
+                >예빈님 게임을 올릴 자리를 만들어 볼까요? 이메일을 받을 수 있는
+                PC에서 시작하면 편해요. 이미 GitHub 계정이 있으면 로그인한 뒤
+                <a href="#publish">게임 올리기</a>로 넘어가세요.</p
+              ><a
+                class="herobtn"
+                href="https://github.com/signup"
+                rel="noopener"
+                target="_blank"
+                >가입 화면 열기 <span>↗</span></a
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="webcard"
+                  ><i>● ● ●</i><b>↗</b><small>github.io</small></div
+                ></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2
+              ><span class="actionnum">01</span>GitHub에 로그인하면 무엇이
+              연결될까요?</h2
+            ><p
+              ><b>GitHub(깃허브)</b>는 게임 파일과 수정 기록을 보관하는
+              곳이에요. <b>GitHub Pages(페이지스)</b>는 그 파일을 웹 주소로 열어
+              볼 수 있게 해 줘요. 여기서 계정을 만들고, 다음 실습에서는
+              Antigravity에게 그 계정으로 게임을 올려 달라고 할 거예요.</p
+            >
+            <details
+              ><summary>나중에 “GitHub 연동”이라는 말이 나오면?</summary
+              ><p
+                >로그인은 “이 계정이 내 계정이에요”라고 확인하는 단계예요.
+                연동은 별도 동의 화면에서 “이 앱이 내 저장소에서 이런 일을 해도
+                돼요”라고 권한을 주는 단계예요. 나중에 AI에게 게임 파일 업로드도
+                맡길 때는 연결 화면에 적힌 계정, 저장소 이름, 읽기·쓰기 권한을
+                보고 고르면 돼요.</p
+              ></details
+            > </article
+          ><article class="panel"
+            ><h2
+              ><span class="actionnum">02</span>이메일로 무료 계정을
+              만들어요</h2
+            >
+            <ol
+              ><li
+                ><a
+                  href="https://github.com/signup"
+                  rel="noopener"
+                  target="_blank"
+                  >GitHub 가입 화면 열기 ↗</a
+                >를 누르세요. 새 탭이 열리니 이 안내와 번갈아 보면 돼요.
+                이메일로 가입하려면 <b>Email</b> 칸에 평소 확인할 수 있는 주소를
+                입력하세요.</li
+              >
+              <li
+                ><b>Password</b> 칸에는 GitHub에서 쓸 새 비밀번호를,
+                <b>Username</b> 칸에는 공개할 별명을 적어요. 예를 들어
+                <b>garden-player</b>처럼 영문과 하이픈을 쓸 수 있어요. 이미 누가
+                쓰는 이름이라면 숫자를 더해 보세요. 이 이름은 나중에 기본 게임
+                주소 <b>내별명.github.io/my-first-game/</b>에도 들어가요.</li
+              >
+              <li
+                ><b>Your Country/Region</b>에서 거주 국가를 선택하세요.
+                한국이라면 <b>Korea, South</b>예요. 사람인지 확인하는 문제가
+                나오면 안내대로 풀고 <b>Create account</b>를 누르세요.</li
+              >
+              <li
+                >가입에 쓴 메일함에서 <b>GitHub</b>가 보낸 인증 메일을 열어요.
+                코드가 오면 <b>GitHub 가입 탭</b>으로 돌아가 입력하고, 확인
+                링크가 오면 메일 안의 링크를 누르세요. 메일이 안 보이면 스팸함도
+                살펴보세요.</li
+              ></ol
+            >
+            <p class="check"
+              ><b>가입이 끝났는지 확인해요</b> GitHub 오른쪽 위의 프로필 그림을
+              눌러 방금 정한 사용자 이름이 보이는지 확인하세요. 로그인 화면이
+              나오면 가입한 계정으로 <b>Sign in</b>하면 돼요. 이제 이 안내
+              탭으로 돌아와 아래 버튼을 누르세요.</p
+            >
+            <p class="refs"
+              ><a
+                href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github"
+                rel="noopener"
+                target="_blank"
+                >GitHub 공식 가입 도움말 ↗</a
+              ></p
+            >
+          </article></section
+        ><section id="publish"
+          ><header class="lessonhero" data-art="web"
+            ><div class="lead"
+              ><div class="lessonno">LESSON <strong>06</strong> / 06</div
+              ><h1>게임을 링크로 공유하기</h1
+              ><p
+                >예빈님 게임을 다른 컴퓨터에서도 열어 볼까요? GitHub 로그인은
+                예빈님이 하고, 게임을 올리고 공개 주소를 확인하는 일은
+                Antigravity에 맡겨요.</p
+              ></div
+            ><div aria-hidden="true" class="art"
+              ><div class="orbit o1"></div><div class="orbit o2"></div
+              ><div class="object"
+                ><div class="webcard"
+                  ><i>● ● ●</i><b>↗</b><small>github.io</small></div
+                ></div
+              ><i class="spark a">✦</i><i class="spark b">✧</i></div
+            ></header
+          >
+          <article class="panel"
+            ><h2><span class="actionnum">01</span>내 GitHub 계정 연결하기</h2
+            ><p
+              >Antigravity의 <b>my-first-game</b> 프로젝트를 열고 게임을 만들던
+              대화에 아래 문장을 보내세요. GitHub CLI는 에이전트가 내 컴퓨터에서
+              GitHub에 작업을 요청할 때 쓰는 도구예요.</p
+            >
+            <blockquote
+              >이 게임 폴더에서 GitHub에 배포할 준비를 해줘. Git과 GitHub CLI가
+              설치돼 있는지 확인하고, 필요한 도구가 없으면 설치 과정을 안내하고
+              진행해줘. GitHub CLI에 로그인된 사용자 이름을 알려줘. 로그인이
+              필요하면 브라우저 인증을 시작해줘. 아직 업로드는 하지
+              마.</blockquote
+            >
+            <p
+              >로그인 요청이 나오면 에이전트가 안내한
+              <b>GitHub 인증 페이지</b>를 여세요. 기기 코드가 표시되면 그
+              페이지에 입력하고, 방금 만든 계정을 확인한 뒤 <b>Authorize</b>를
+              눌러요. 비밀번호와 인증 정보는 GitHub 창에 입력해요. 대화로 돌아가
+              “로그인했어. 내 사용자 이름을 확인해줘”라고 보내세요.</p
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">02</span>게임 공개를 맡기기</h2
+            ><p
+              >에이전트가 알려준 사용자 이름이 내 계정과 같나요? 아래 문장은
+              <b>게임 파일 하나를 누구나 볼 수 있게 올려 달라</b>는
+              부탁이에요.</p
+            >
+            <blockquote
+              >지금 로그인한 내 GitHub 계정에 my-first-game이라는 새 공개
+              저장소를 만들어줘. 같은 이름이 이미 있으면 기존 저장소는 그대로
+              두고 새 이름을 나에게 물어봐. 이 폴더의 index.html 하나만 올려줘.
+              GitHub Pages로 배포하고, 끝날 때까지 상태를 확인해줘. 공개 주소를
+              직접 열어서 게임 제목이 보이는지 확인한 뒤 플레이 링크를
+              알려줘.</blockquote
+            >
+            <p
+              >Antigravity가 실행 승인을 물으면 대상이 내 게임 폴더와 방금 정한
+              저장소인지 읽고 <b>Run</b> 또는 <b>Proceed</b>를 눌러요. GitHub
+              가입 때 쓴 메일함이나 계정에서 추가 확인을 요청할 수도 있어요.</p
+            > </article
+          ><article class="panel"
+            ><h2><span class="actionnum">03</span>내 게임 주소 열어 보기</h2
+            ><p
+              >답에 있는 <b>플레이 링크</b>를 눌러 게임을 시작하세요. 점수가
+              올라가면 주소를 복사해서 다른 브라우저에서도 열어 보세요. 이
+              주소를 보내면 상대방도 예빈님 게임을 할 수 있어요.</p
+            >
+            <p class="check"
+              ><b>배포 성공</b>인터넷 주소에서 내가 지은 게임 이름이 보이고 한
+              판을 끝낼 수 있으면 완성이에요.</p
+            >
+            <details
+              ><summary>404가 뜨거나 수정 전 게임이 보여요</summary
+              ><p
+                >같은 대화에 “공개 링크에서 게임이 안 보여. Pages 배포 상태와
+                index.html 위치를 확인하고, 고친 다음 링크를 다시 열어서
+                확인해줘”라고 보내세요.</p
+              ></details
+            >
+            <details
+              ><summary>게임을 고친 뒤 같은 링크로 다시 배포하려면?</summary
+              ><p
+                >“수정한 index.html을 아까 만든 같은 저장소에 올리고, 기존
+                플레이 링크에서 변경된 게임 이름이 보일 때까지 확인해줘”라고
+                부탁하세요.</p
+              ></details
+            >
+          </article></section
+        ><div class="bottom"
+          ><a id="back">← 이전 실습</a
+          ><button id="finish" type="button"></button></div
+        ><footer
+          ><a href="https://github.com/joongyu01/ryu#사진-출처"
+            >사진 출처</a
+          ></footer
+        ></main
+      ></div
+    ></body
+  ></html
+>
