@@ -70,7 +70,7 @@ function displayLesson() {
   document.querySelector("#counter").textContent =
     completed.size + " / " + lessons.length;
   document.querySelector("progress").value = completed.size;
-  document.title = name + " · 예빈과장님의 AI 스파르타식 훈련";
+  document.title = name + " · 예빈님을 위한 AI 스파르타 훈련";
   back.hidden = index === 0;
   back.href = menu[Math.max(0, index - 1)].hash;
   const following = lessons[index + 1];

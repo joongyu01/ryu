@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>예빈과장님을 위한 사내 AI 이야기</title>
+<title>예빈님을 위한 사내 AI 이야기</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--red:#3B7DDD;--gray:#646464;--soft:#bbb;--ok:#3fb950;--serif:'Noto Serif KR',serif;--sans:'Noto Sans KR','Malgun Gothic',sans-serif;--mono:Consolas,'D2Coding',monospace}
@@ -45,18 +45,14 @@ html,body{height:100%;background:#000;overflow:hidden}
 .cv2 .cover-k{padding-top:190px;font-size:32px;color:#3b5878;letter-spacing:.02em}.cv2 .cover-k i{font-style:normal;color:var(--red);margin:0 10px}
 .cv2 .mega{font-size:176px;margin-top:20px;min-height:400px}
 .cv2 .cover-sub{font-size:44px;margin-top:30px;color:#333}
-.cv2 .cover-foot{bottom:90px;display:flex;align-items:baseline;gap:22px;font-size:30px;color:#555}.cv2 .cover-foot b{font-family:var(--serif);font-weight:900;font-size:40px;color:var(--ink)}
-.cv2 .cover-foot:before{content:"";width:60px;height:2px;background:#999;align-self:center}
 .cv2-mascot{position:absolute;right:170px;top:360px;width:340px;height:340px;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(40,90,150,.18))}
-.cv2-logo{position:absolute;right:120px;bottom:84px;width:260px;mix-blend-mode:multiply}
 .cover-k{font-size:30px;color:var(--gray);padding-top:170px}
 .mega{font-family:var(--serif);font-weight:900;font-size:190px;line-height:1.08;letter-spacing:-.02em;margin-top:24px;min-height:420px}
 .tok{position:relative;display:inline-block;white-space:pre;animation:tokIn .6s cubic-bezier(.2,.8,.2,1) both}
 .tok .p{position:absolute;left:.1em;top:0;font:500 28px/1 var(--mono);font-style:normal;color:var(--red);animation:pfade 1.8s forwards}
 .cover-sub{font-size:44px;margin-top:50px;opacity:0;transition:opacity 1s}
 .cover-sub b{color:var(--red)}
-.cover-sub.show,.cover-foot.show{opacity:1}
-.cover-foot{position:absolute;left:120px;bottom:80px;font-size:26px;line-height:1.5;color:var(--gray);opacity:0;transition:opacity 1s}
+.cover-sub.show{opacity:1}
 
 /* recap */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:80px}
@@ -909,19 +905,17 @@ body.ed #edbar{display:block}body.ed .slide.on *{cursor:crosshair}
 .official-agenda .rmap{position:absolute;left:120px;top:330px;margin:0}
 body.preview .nav,body.preview .ovbtn{display:none!important}
 </style>
-<link rel="stylesheet" href="learner.css"><script defer src="quiz.js"></script></head>
+<link rel="stylesheet" href="learner.css?v=2"><script defer src="quiz.js"></script></head>
 <body>
 <div id="stage">
 
 <section class="slide light cv2" data-c="cover">
 <canvas id="bgc" class="bg" width="1920" height="1080"></canvas>
 <div class="hdr"><span>사내 AI 이야기</span><span class="pg"></span></div>
-<div class="cover-k">예빈과장님을 위한 사내 AI 이야기</div>
+<div class="cover-k">예빈님을 위한 사내 AI 이야기</div>
 <h1 class="mega" id="mega"></h1>
 <p class="cover-sub" id="csub">예빈님, 오른쪽 화살표를 눌러 보세요. 한 부가 끝날 때마다 <b>이해 확인 한 문제</b>가 기다려요.</p>
 <img class="cv2-mascot" src="media/template/image3.png" alt="">
-<div class="cover-foot" id="cfoot"><b>AI전환팀</b><span>한국석유관리원</span></div>
-<img class="cv2-logo" src="media/template/image1.jpeg" alt="한국석유관리원">
 </section>
 <section class="slide dark">
   <div class="hdr"><span>시작하며</span><span class="pg"></span></div>
@@ -1729,7 +1723,7 @@ const bg=(()=>{const c=$('#bgc'),x=c.getContext('2d');
     last=0;cancelAnimationFrame(id);id=requestAnimationFrame(f)},stop(){cancelAnimationFrame(id)}}})();
 const TOK=[['요즘',.61],[' AI',.48],[',',.33],['\n'],['어디까지',.27],[' 왔나',.84]];
 const cover={
-  build(k){const m=$('#mega');m.innerHTML='';$('#csub').classList.remove('show');$('#cfoot').classList.remove('show');this.done=false;
+  build(k){const m=$('#mega');m.innerHTML='';$('#csub').classList.remove('show');this.done=false;
     let t=300*k;
     for(const [s,p] of TOK){later(()=>{if(s==='\n')return m.append(document.createElement('br'));
       const sp=document.createElement('span');sp.className='tok';sp.textContent=s;
@@ -1737,7 +1731,7 @@ const cover={
       m.append(sp)},t);if(s!=='\n')t+=480*k}
     later(()=>{const d=document.createElement('i');d.className='dot';m.append(d)},t+150*k);
     later(()=>$('#csub').classList.add('show'),t+700*k);
-    later(()=>{$('#cfoot').classList.add('show');this.done=true},t+1100*k)},
+    later(()=>{this.done=true},t+1100*k)},
   enter(){this.build(1);bg.start()},
   next(){if(this.done)return false;clearT();this.build(0);return true},
   leave(){bg.stop()}

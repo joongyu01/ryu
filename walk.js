@@ -78,7 +78,7 @@ function renderChecklist(step) {
 function refreshMotion() {
   const step = walks[activeId][activeIndex];
   const img = find(".walk-pic img");
-  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + "?v=7";
+  img.src = "assets/walk/" + step.file + (paused ? ".webp" : ".gif") + "?v=8";
   img.alt = step.title + " — " + step.tip;
   find(".motion").textContent = paused ? "▶ 움직임 보기" : "Ⅱ 일시 정지";
 }

@@ -1,4 +1,4 @@
-# 예빈과장님의 AI 스파르타식 훈련
+# 예빈님을 위한 AI 스파르타 훈련
 
 [예빈님 실습 가이드 열기](https://joongyu01.github.io/ryu/) · [연습 파일 다운로드](https://joongyu01.github.io/ryu/practice.zip)
 
